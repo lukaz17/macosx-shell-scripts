@@ -27,6 +27,7 @@ get_source_owner() {
 		nodejs) echo "" ;;
 		opencode) echo "anomalyco" ;;
 		pnpm) echo "pnpm" ;;
+		standard-notes) echo "standardnotes" ;;
 		tabby) echo "Eugeny" ;;
 		telegram) echo "telegramdesktop" ;;
 		uv) echo "astral-sh" ;;
@@ -51,6 +52,7 @@ get_source_repo() {
 		nodejs) echo "" ;;
 		opencode) echo "opencode" ;;
 		pnpm) echo "pnpm" ;;
+		standard-notes) echo "app" ;;
 		tabby) echo "tabby" ;;
 		telegram) echo "tdesktop" ;;
 		uv) echo "uv" ;;
@@ -93,6 +95,8 @@ get_download_uri_amd64() {
 			else
 				echo "https://github.com/pnpm/pnpm/releases/download/v${_install_version}/pnpm-macos-x64"
 			fi ;;
+		standard-notes)
+			echo "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%40${_install_version}/standard-notes-${_install_version}-mac-x64.dmg" ;;
 		tabby)
 			echo "https://github.com/Eugeny/tabby/releases/download/v${_install_version}/tabby-${_install_version}-macos-x86_64.dmg" ;;
 		telegram)
@@ -152,6 +156,8 @@ get_download_uri_arm64() {
 			else
 				echo "https://github.com/pnpm/pnpm/releases/download/v${_install_version}/pnpm-macos-arm64"
 			fi ;;
+		standard-notes)
+			echo "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%40${_install_version}/standard-notes-${_install_version}-mac-arm64.dmg" ;;
 		tabby)
 			echo "https://github.com/Eugeny/tabby/releases/download/v${_install_version}/tabby-${_install_version}-macos-arm64.dmg" ;;
 		telegram)
