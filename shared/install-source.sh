@@ -26,6 +26,7 @@ get_source_owner() {
 		localai) echo "mudler" ;;
 		nodejs) echo "" ;;
 		opencode) echo "anomalyco" ;;
+		pgadmin4) echo "" ;;
 		pnpm) echo "pnpm" ;;
 		standard-notes) echo "standardnotes" ;;
 		tabby) echo "Eugeny" ;;
@@ -51,6 +52,7 @@ get_source_repo() {
 		localai) echo "LocalAI" ;;
 		nodejs) echo "" ;;
 		opencode) echo "opencode" ;;
+		pgadmin4) echo "" ;;
 		pnpm) echo "pnpm" ;;
 		standard-notes) echo "app" ;;
 		tabby) echo "tabby" ;;
@@ -88,6 +90,14 @@ get_download_uri_amd64() {
 				echo "https://opencode.ai/files/bin/${_install_version}/opencode-darwin-x64.zip"
 			else
 				echo "https://github.com/anomalyco/opencode/releases/download/v${_install_version}/opencode-darwin-x64.zip"
+			fi ;;
+		pgadmin4)
+			if is_version_at_least "${_install_version}" "9.9"; then
+				echo "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v${_install_version}/macos/pgadmin4-${_install_version}-x64.dmg"
+			elif is_version_at_least "${_install_version}" "7.2"; then
+				echo "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v${_install_version}/macos/pgadmin4-${_install_version}-x86_64.dmg"
+			else
+				echo "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v${_install_version}/macos/pgadmin4-${_install_version}.dmg"
 			fi ;;
 		pnpm)
 			if is_version_at_least "${_install_version}" "11"; then
@@ -149,6 +159,12 @@ get_download_uri_arm64() {
 				echo "https://opencode.ai/files/bin/${_install_version}/opencode-darwin-arm64.zip"
 			else
 				echo "https://github.com/anomalyco/opencode/releases/download/v${_install_version}/opencode-darwin-arm64.zip"
+			fi ;;
+		pgadmin4)
+			if is_version_at_least "${_install_version}" "7.2"; then
+				echo "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v${_install_version}/macos/pgadmin4-${_install_version}-arm64.dmg"
+			else
+				echo ""
 			fi ;;
 		pnpm)
 			if is_version_at_least "${_install_version}" "11"; then
