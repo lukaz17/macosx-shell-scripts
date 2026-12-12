@@ -24,6 +24,7 @@ get_source_owner() {
 		go) echo "" ;;
 		hugo) echo "gohugoio" ;;
 		localai) echo "mudler" ;;
+		mongodb-compass) echo "mongodb-js" ;;
 		nodejs) echo "" ;;
 		opencode) echo "anomalyco" ;;
 		pgadmin4) echo "" ;;
@@ -50,6 +51,7 @@ get_source_repo() {
 		go) echo "" ;;
 		hugo) echo "hugo" ;;
 		localai) echo "LocalAI" ;;
+		mongodb-compass) echo "compass" ;;
 		nodejs) echo "" ;;
 		opencode) echo "opencode" ;;
 		pgadmin4) echo "" ;;
@@ -83,6 +85,8 @@ get_download_uri_amd64() {
 			echo "https://github.com/gohugoio/hugo/releases/download/v${_install_version}/hugo_extended_withdeploy_${_install_version}_darwin-universal.pkg" ;;
 		localai)
 			echo "" ;;
+		mongodb-compass)
+			echo "https://github.com/mongodb-js/compass/releases/download/v${_install_version}/mongodb-compass-${_install_version}-darwin-x64.dmg" ;;
 		nodejs)
 			echo "https://nodejs.org/dist/v${_install_version}/node-v${_install_version}-darwin-x64.tar.gz" ;;
 		opencode)
@@ -148,6 +152,12 @@ get_download_uri_arm64() {
 			echo "https://github.com/gohugoio/hugo/releases/download/v${_install_version}/hugo_extended_withdeploy_${_install_version}_darwin-universal.pkg" ;;
 		localai)
 			echo "https://github.com/mudler/LocalAI/releases/download/v${_install_version}/local-ai-v${_install_version}-darwin-arm64" ;;
+		mongodb-compass)
+			if is_version_at_least "${_install_version}" "1.33.0"; then
+				echo "https://github.com/mongodb-js/compass/releases/download/v${_install_version}/mongodb-compass-${_install_version}-darwin-arm64.dmg"
+			else
+				echo ""
+			fi ;;
 		nodejs)
 			if is_version_at_least "${_install_version}" "16.0.0"; then
 				echo "https://nodejs.org/dist/v${_install_version}/node-v${_install_version}-darwin-arm64.tar.gz"
